@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pomodoro focus timer</title>
+<meta name="description" content="A Pomodoro focus timer shaped like a tomato kitchen timer. Start a 25 minute focus session, take short and long breaks, keep a small task list and see how many sessions you finished today and this week.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='13' fill='%23dd2f1c'/%3E%3Cpath d='M16 9 6 7l7-1 2-5 3 5 8 1z' fill='%231f6b3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb8a6,#2b0e0a);--ink:light-dark(#3b0d07,#ffe6dd);--panel:light-dark(#fff3ec,#401812);--line:light-dark(#e79a87,#74372b);--btn:light-dark(#3b0d07,#ffe6dd);--onbtn:light-dark(#fff3ec,#3b0d07);--fill:light-dark(#d42c1a,#ff6a52);--shade:light-dark(#ee9a86,#1b0705)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-mode=short],body[data-mode=long]{--bg:light-dark(#aedfc0,#0b2618);--ink:light-dark(#0b2e1a,#ddf5e5);--panel:light-dark(#f0faf2,#153a27);--line:light-dark(#84c19b,#34694c);--btn:light-dark(#0b2e1a,#ddf5e5);--onbtn:light-dark(#f0faf2,#0b2e1a);--shade:light-dark(#8cc9a3,#06170e)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip;transition:background .5s}
+header,main{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
+h1{font-size:22px;font-weight:600;margin:0}
+h2{font-size:20px;font-weight:600;margin:0}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding-bottom:40px;align-items:start}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:2px solid var(--line);border-radius:99px;background:none;padding:6px 18px;cursor:pointer;font-weight:500}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#timer{text-align:center}
+#modes{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#modes button{border-color:transparent;padding-inline:14px}
+#modes [aria-pressed=true]{background:var(--panel)}
+#tomato{display:block;width:min(100%,470px);height:auto;margin:4px auto 0}
+#time{font:600 92px Fredoka,"Trebuchet MS",sans-serif;font-variant-numeric:tabular-nums}
+#now{margin:6px 0 14px;font-size:18px;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.main{background:var(--btn);color:var(--onbtn);border-color:var(--btn);font-size:20px;padding-inline:38px}
+#go{min-width:150px;min-height:56px}
+.row button:not(.main){align-self:center}
+#cycle{margin:16px 0 0}
+aside{display:grid;gap:18px}
+section{background:var(--panel);border-radius:22px;padding:20px}
+#tasks{list-style:none;margin:8px 0 12px;padding:0}
+#tasks li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+#tasks .pick{flex:1;text-align:left;border:0;border-radius:8px;padding:8px;font-weight:400;overflow-wrap:anywhere}
+#tasks .cur .pick{font-weight:600}
+#tasks .done .pick{text-decoration:line-through;opacity:.7}
+#tasks .x{border:0;padding:0;width:44px;font-size:22px}
+#tasks label{display:grid;place-items:center;width:44px;height:44px;flex:none}
+input[type=checkbox]{width:22px;height:22px;accent-color:#1f6b3a;margin:0;flex:none}
+.tag{font-size:14px;white-space:nowrap}
+#add{display:flex;gap:8px}
+input[type=text],input[type=number]{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 12px;width:100%}
+#today{margin:4px 0 14px}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:14px}
+#week div{display:grid;grid-template-rows:20px 64px 20px}
+#week i{align-self:end;justify-self:center;width:100%;max-width:34px;min-height:3px;border-radius:7px 7px 2px 2px;background:var(--fill)}
+dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:#0008}
+dialog label{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+dialog input[type=number]{width:92px}
+.hint{font-size:14px;margin:4px 0 14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--btn);color:var(--onbtn);border-radius:16px;padding:8px 18px;max-width:calc(100vw - 32px);width:max-content}
+#toast button{border-color:currentColor}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}#tomato{width:min(100%,370px)}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body data-mode="focus">
+<header><h1>Pomodoro</h1><button id="openSet">Settings</button></header>
+<main>
+<div id="timer">
+  <div id="modes" role="group" aria-label="Session type">
+    <button data-m="focus">Focus</button><button data-m="short">Short break</button><button data-m="long">Long break</button>
+  </div>
+  <svg id="tomato" viewBox="0 0 440 392" role="img" aria-label="Tomato timer dial">
+    <defs>
+      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4513a"/><stop offset="1" stop-color="#c92313"/></linearGradient>
+      <clipPath id="body"><path d="M220 82C260 58 330 60 372 104C414 148 416 232 384 292C354 348 290 372 220 372S86 348 56 292C24 232 26 148 68 104C110 60 180 58 220 82Z"/></clipPath>
+    </defs>
+    <ellipse cx="228" cy="368" rx="158" ry="18" fill="var(--shade)"/>
+    <g clip-path="url(#body)">
+      <rect width="440" height="392" fill="url(#skin)"/>
+      <path d="M390 90C400 230 330 340 150 380H440V90Z" fill="#a91a0d" opacity=".45"/>
+      <path d="M66 138C78 112 100 94 126 90C110 106 94 122 86 146C80 160 60 156 66 138Z" fill="#ff9c86"/>
+      <path d="M20 158Q220 208 420 158V212Q220 262 20 212Z" fill="#fff3ec"/>
+      <path d="M20 212Q220 262 420 212V218Q220 268 20 218Z" fill="#8f1509" opacity=".5"/>
+      <g id="dial" fill="#3b0d07" stroke="#3b0d07" font-family="Fredoka,sans-serif" font-size="19" font-weight="600" text-anchor="middle"></g>
+    </g>
+    <path d="M220 187L209 164H231Z" fill="#1f6b3a"/>
+    <path d="M220 84C190 74 160 86 134 118C138 86 156 68 184 62C162 54 142 56 122 64C146 38 180 36 206 52C206 36 200 22 190 12L212 4C222 18 228 34 230 50C256 32 292 36 316 62C294 56 276 56 258 64C286 72 302 90 306 120C284 90 252 76 220 84Z" fill="#1f6b3a"/>
+    <path d="M230 50C256 32 292 36 316 62C290 50 262 50 236 60Z" fill="#4c9a5f"/>
+    <text id="time" x="220" y="332" text-anchor="middle" fill="#fff3ec" role="timer">25:00</text>
+  </svg>
+  <p id="now"></p>
+  <div class="row"><button id="go" class="main">Start</button></div>
+  <div class="row" style="margin-top:12px"><button id="reset">Reset</button><button id="skip">Skip</button><button id="more">Add 5 min</button></div>
+  <p id="cycle"></p>
+  <p id="say" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>
+</div>
+<aside>
+  <section><h2>Tasks</h2><ul id="tasks"></ul>
+    <form id="add"><input type="text" id="newTask" aria-label="New task" placeholder="What will you work on?" maxlength="120" autocomplete="off"><button class="main" style="font-size:16px;padding-inline:20px">Add</button></form>
+  </section>
+  <section><h2>Your focus</h2><p id="today"></p><div id="week"></div></section>
+</aside>
+</main>
+<dialog id="set" aria-labelledby="setT"><form method="dialog">
+  <h2 id="setT">Settings</h2>
+  <label>Focus minutes <input type="number" id="focus" min="1" max="180" required></label>
+  <label>Short break minutes <input type="number" id="short" min="1" max="60" required></label>
+  <label>Long break minutes <input type="number" id="long" min="1" max="120" required></label>
+  <label>Focus sessions before a long break <input type="number" id="every" min="1" max="12" required></label>
+  <label>Start the next session automatically <input type="checkbox" id="auto"></label>
+  <label>Play a bell when time is up <input type="checkbox" id="sound"></label>
+  <label>Show a desktop notification <input type="checkbox" id="notify"></label>
+  <p class="hint" id="noteHint">Shortcuts: Space starts or pauses, R resets, S skips.</p>
+  <button class="main" style="width:100%">Done</button>
+</form></dialog>
+<div id="toast" hidden><span id="toastText"></span><button id="undo">Undo</button></div>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'pomodoro-v1', MIN = 60000;
+const NAMES = {focus: 'Focus', short: 'Short break', long: 'Long break'};
+const fresh = () => ({mode: 'focus', running: false, endAt: 0, left: 25 * MIN, total: 25 * MIN, cycle: 0,
+  tasks: [], cur: null, days: {}, draft: '',
+  set: {focus: 25, short: 5, long: 15, every: 4, auto: false, sound: true, notify: false}});
+
+let S = load(), audio = null, toastTimer = 0, undoFn = null;
+
+// Saved data stays in this browser. The app still works if storage is blocked.
+function load() {
+  const base = fresh();
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    return {...base, ...saved, set: {...base.set, ...saved.set}};
+  } catch { return S || base; }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+
+const dayKey = t => { const d = new Date(t); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+const left = () => S.running ? Math.max(0, S.endAt - Date.now()) : S.left;
+const clock = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+
+function setMode(mode) {
+  S.mode = mode; S.running = false;
+  S.total = S.left = S.set[mode] * MIN;
+}
+function start() {
+  if (!S.left) S.left = S.total;
+  S.endAt = Date.now() + S.left; S.running = true;
+}
+function pause() { S.left = left(); S.running = false; }
+
+function advance(counted) {
+  if (S.mode === 'focus') {
+    if (counted) S.cycle++;
+    setMode(counted && S.cycle >= S.set.every ? 'long' : 'short');
+  } else {
+    if (S.mode === 'long') S.cycle = 0;
+    setMode('focus');
+  }
+}
+function finish() {
+  // Another open tab may already have recorded this session.
+  const end = S.endAt, other = load();
+  if (other.endAt !== end || !other.running) { S = other; render(); return; }
+  const was = S.mode, late = Date.now() - end > MIN;
+  if (was === 'focus') {
+    const k = dayKey(end), d = S.days[k] || (S.days[k] = {n: 0, min: 0});
+    d.n++; d.min += Math.round(S.total / MIN);
+    const t = S.tasks.find(t => t.id === S.cur);
+    if (t) t.n++;
+  }
+  advance(true);
+  if (S.set.auto && !late) start();
+  save(); render();
+  const msg = was === 'focus' ? 'Focus session done. Time for a ' + NAMES[S.mode].toLowerCase() + '.' : 'Break is over. Ready to focus?';
+  $('say').textContent = msg;
+  toast(msg);
+  if (S.set.sound) bell();
+  if (S.set.notify && 'Notification' in window && Notification.permission === 'granted') {
+    try { new Notification('Pomodoro', {body: msg}); } catch {}
+  }
+}
+
+// Browsers allow sound only after a click, so the audio is prepared on Start.
+function wakeAudio() {
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume().catch(() => {}); } catch {}
+}
+function bell() {
+  if (!audio) return;
+  for (let i = 0; i < 3; i++) for (const [f, v] of [[880, .25], [1320, .12], [2217, .05]]) {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .7;
+    o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + 1.2);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 1.2);
+  }
+}
+
+function toast(text, undo) {
+  $('toastText').textContent = text; undoFn = undo || null;
+  $('undo').hidden = !undo; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 7000);
+}
+
+function drawTime() {
+  const ms = left(), min = ms / MIN, text = clock(ms);
+  $('time').textContent = text;
+  $('time').style.fontSize = text.length > 5 ? '76px' : '';
+  document.title = S.running || ms < S.total ? text + ' ' + NAMES[S.mode] : 'Pomodoro focus timer';
+  let out = '';
+  for (let m = Math.max(0, Math.ceil(min - 15)); m <= min + 15; m++) {
+    const a = (m - min) * Math.PI / 30, x = (220 + 196 * Math.sin(a)).toFixed(1), y = 160 + 24 * Math.cos(a), big = m % 5 === 0;
+    out += `<path d="M${x} ${(y + 5).toFixed(1)}v${big ? 13 : 8}" stroke-width="${big ? 3 : 1.5}"/>`;
+    if (big && Math.abs(Math.sin(a)) < .95) out += `<text x="${x}" y="${(y + 38).toFixed(1)}" stroke="none">${m}</text>`;
+  }
+  $('dial').innerHTML = out;
+}
+
+function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+
+function render() {
+  document.body.dataset.mode = S.mode;
+  document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode));
+  $('go').textContent = S.running ? 'Pause' : S.left < S.total ? 'Resume' : 'Start';
+  const cur = S.tasks.find(t => t.id === S.cur);
+  $('now').textContent = S.mode !== 'focus' ? 'Step away from the screen for a bit.' : cur ? 'Working on: ' + cur.text : 'Pick a task, or just start.';
+  $('cycle').textContent = `${Math.min(S.cycle, S.set.every)} of ${S.set.every} focus sessions done before a long break`;
+
+  $('tasks').replaceChildren(...S.tasks.map(t => {
+    const box = el('input', {type: 'checkbox', checked: t.done, ariaLabel: 'Done: ' + t.text, onchange() {
+      t.done = box.checked;
+      if (t.done && S.cur === t.id) S.cur = null;
+      save(); render();
+    }});
+    const pick = el('button', {type: 'button', className: 'pick', textContent: t.text, disabled: t.done, onclick() { S.cur = S.cur === t.id ? null : t.id; save(); render(); }});
+    pick.setAttribute('aria-pressed', S.cur === t.id);
+    const x = el('button', {type: 'button', className: 'x', textContent: '×', ariaLabel: 'Delete: ' + t.text, onclick() {
+      const i = S.tasks.indexOf(t), wasCur = S.cur === t.id;
+      S.tasks.splice(i, 1); if (wasCur) S.cur = null;
+      save(); render();
+      toast('Task deleted.', () => { S.tasks.splice(i, 0, t); if (wasCur) S.cur = t.id; });
+    }});
+    return el('li', {className: (t.done ? 'done ' : '') + (S.cur === t.id ? 'cur' : '')},
+      el('label', {}, box), pick, el('span', {className: 'tag', textContent: S.cur === t.id ? (t.n ? 'Current, ' + t.n : 'Current') : t.n ? plural(t.n, 'session') : ''}), x);
+  }));
+  if (!S.tasks.length) $('tasks').append(el('li', {textContent: 'No tasks yet. Add one to keep count of its sessions.', style: 'border:0;padding:8px 0'}));
+
+  const today = S.days[dayKey(Date.now())] || {n: 0, min: 0};
+  $('today').textContent = today.n ? `${plural(today.n, 'session')} today, ${plural(today.min, 'minute')} of focus` : 'No sessions finished today yet.';
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - 6 + i); return [d, (S.days[dayKey(d)] || {n: 0}).n]; });
+  const max = Math.max(4, ...days.map(d => d[1]));
+  $('week').replaceChildren(...days.map(([d, n]) => el('div', {}, el('span', {textContent: n || ''}), el('i', {style: `height:${n / max * 100}%`}), el('span', {textContent: d.toLocaleDateString(undefined, {weekday: 'short'})}))));
+  drawTime();
+}
+
+let shownDay = dayKey(Date.now());
+function tick() {
+  if (S.running && Date.now() >= S.endAt) return finish();
+  if (S.running) drawTime();
+  if (dayKey(Date.now()) !== shownDay) { shownDay = dayKey(Date.now()); render(); }
+}
+
+const act = fn => () => { fn(); save(); render(); };
+const toggle = act(() => { wakeAudio(); S.running ? pause() : start(); });
+const reset = act(() => setMode(S.mode));
+const skip = act(() => advance(false));
+$('go').onclick = toggle;
+$('reset').onclick = reset;
+$('skip').onclick = skip;
+$('more').onclick = act(() => { S.total += 5 * MIN; S.running ? S.endAt += 5 * MIN : S.left += 5 * MIN; });
+document.querySelectorAll('#modes button').forEach(b => b.onclick = act(() => { if (b.dataset.m !== S.mode) setMode(b.dataset.m); }));
+$('undo').onclick = () => { if (undoFn) undoFn(); undoFn = null; $('toast').hidden = true; save(); render(); };
+
+$('newTask').value = S.draft;
+$('newTask').oninput = () => { S.draft = $('newTask').value; save(); };
+$('add').onsubmit = e => {
+  e.preventDefault();
+  const text = $('newTask').value.trim();
+  if (!text) return;
+  const t = {id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), text, n: 0, done: false};
+  S.tasks.push(t); if (!S.cur) S.cur = t.id;
+  $('newTask').value = S.draft = '';
+  save(); render();
+};
+
+$('openSet').onclick = () => {
+  for (const k in S.set) { const i = $(k); i.type === 'checkbox' ? i.checked = S.set[k] : i.value = S.set[k]; }
+  $('set').showModal();
+};
+for (const k in fresh().set) $(k).onchange = async e => {
+  const i = e.target;
+  if (i.type === 'number') {
+    if (!i.checkValidity()) { i.reportValidity(); return; }
+    const untouched = !S.running && S.left === S.total;
+    S.set[k] = +i.value;
+    if (k === S.mode && untouched) setMode(S.mode);
+  } else {
+    if (k === 'notify' && i.checked) {
+      let ok = 'denied';
+      try { ok = await Notification.requestPermission(); } catch {}
+      if (ok !== 'granted') { i.checked = false; $('noteHint').textContent = 'This browser is blocking notifications for this page. The bell still works.'; }
+    }
+    S.set[k] = i.checked;
+  }
+  save(); render();
+};
+
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || $('set').open || e.target.closest('input,button')) return;
+  const f = {' ': toggle, r: reset, s: skip}[e.key.toLowerCase()];
+  if (f) { e.preventDefault(); f(); }
+});
+addEventListener('storage', e => { if (e.key === KEY) { S = load(); render(); } });
+document.addEventListener('visibilitychange', tick);
+
+// Browsers slow down page timers in background tabs, so a worker keeps the beat.
+try {
+  const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'], {type: 'text/javascript'})));
+  w.onmessage = tick;
+  w.onerror = () => setInterval(tick, 250);
+} catch { setInterval(tick, 250); }
+render();
+}
+</script>
+</body>
+</html>
