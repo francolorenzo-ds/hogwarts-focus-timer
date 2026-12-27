@@ -1,6 +1,6 @@
 # Slytherin focus timer
 
-A Pomodoro timer that runs in the browser, with a Slytherin theme. A silver serpent grows around a dungeon window while you focus, and each finished session earns ten house points. This is an unofficial fan theme with its own artwork. Open `index.html` to use it. There is nothing to install or build.
+A Pomodoro timer that runs in the browser, with a Slytherin theme. A silver serpent swims a lap around a dungeon window while you focus, and each finished session earns ten house points. This is an unofficial fan theme with its own artwork. Open `index.html` to use it. There is nothing to install or build.
 
 - Focus, short break and long break sessions, with a long break after every four focus sessions
 - Start, pause, reset, skip, and add five minutes
