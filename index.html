@@ -39,7 +39,7 @@ button:hover{border-color:var(--silver)}
 #ticks .on{stroke:var(--gem);stroke-width:3}
 .wink{transform-box:fill-box;transform-origin:center;animation:wink 6s infinite}
 @keyframes wink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
-#stare{transform-origin:220px 292px;animation:stare 13s ease-in-out infinite}
+#stare{transform-origin:220px 150px;animation:stare 13s ease-in-out infinite}
 @keyframes stare{0%,38%{opacity:1;transform:none}42%,50%{opacity:0;transform:scaleY(.1)}54%,72%{opacity:1;transform:translateX(-5px)}78%,94%{opacity:1;transform:translateX(5px)}}
 .bub{animation:rise 7s linear infinite}
 .flame{animation:flame 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
@@ -100,8 +100,8 @@ dialog input[type=number]{width:92px}
   <svg id="serpent" viewBox="0 0 440 440" role="img" aria-label="A silver serpent circling a round dungeon window">
     <defs>
       <clipPath id="glass"><circle cx="220" cy="220" r="138"/></clipPath>
-      <linearGradient id="water" x2="0" y2="1"><stop stop-color="#2a8a62"/><stop offset=".55" stop-color="#0d4732"/><stop offset="1" stop-color="#021710"/></linearGradient>
-      <linearGradient id="murk" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="270"><stop stop-color="#0a3b2a"/><stop offset="1" stop-color="#010d08"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="1"><stop stop-color="#2a8a62"/><stop offset=".6" stop-color="#1a6749"/><stop offset="1" stop-color="#0b3a29"/></linearGradient>
+      <linearGradient id="murk" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="350"><stop stop-color="#010d08"/><stop offset="1" stop-color="#06291c"/></linearGradient>
       <radialGradient id="glow"><stop stop-color="#b6ff7a" stop-opacity=".5"/><stop offset="1" stop-color="#b6ff7a" stop-opacity="0"/></radialGradient>
       <linearGradient id="hall" x2="0" y2="1"><stop stop-color="#14231d"/><stop offset="1" stop-color="#4a4424"/></linearGradient>
       <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1b30"/><stop offset="1" stop-color="#3f8079"/></linearGradient>
@@ -111,14 +111,14 @@ dialog input[type=number]{width:92px}
     <g id="ticks" stroke="var(--line)" stroke-width="2"></g>
     <g clip-path="url(#glass)">
       <g class="lake"><rect x="80" y="80" width="280" height="280" fill="url(#water)"/>
-        <path d="M150 70L70 330H130L190 70ZM240 70L230 340H290L270 70Z" fill="#b9f5d5" opacity=".13"/>
+        <path d="M150 70L58 370H121L190 70ZM240 70L229 370H293L270 70Z" fill="#b9f5d5" opacity=".13"/>
         <path transform="translate(-8 34)" d="M118 150q14-12 30 0l10-7v14l-10-7q-16 12-30 0ZM292 122q10-8 22 0l8-5v10l-8-5q-12 8-22 0Z" fill="#0a4a33"/>
         <g id="kraken">
           <g fill="none" stroke="#02140d" stroke-linejoin="round"><path class="arms" stroke-width="16" opacity=".16"/><path class="arms" stroke-width="8" opacity=".22"/></g>
-          <g opacity=".86"><path class="arms" fill="url(#murk)"/><path d="M168 276C172 246 268 246 272 276C292 300 296 340 270 384H170C144 340 148 300 168 276Z" fill="#010d08"/></g>
+          <g opacity=".86"><path class="arms" fill="url(#murk)"/><path d="M170 176C176 200 264 200 270 176C292 152 288 92 220 89C152 92 148 152 170 176Z" fill="#010d08"/></g>
           <path id="cups" fill="#4fae85" opacity=".28"/>
-          <g id="stare" class="eye"><g transform="translate(194 292) scale(1 1)"><circle r="30" fill="url(#glow)"/><path d="M-15-7Q2-9 14 5Q-4 11-15-7Z" fill="#d8ff9a"/><path d="M-2-7Q2 0-1 7Q-5 0-2-7Z" fill="#02110b"/></g><g transform="translate(246 292) scale(-1 1)"><circle r="30" fill="url(#glow)"/><path d="M-15-7Q2-9 14 5Q-4 11-15-7Z" fill="#d8ff9a"/><path d="M-2-7Q2 0-1 7Q-5 0-2-7Z" fill="#02110b"/></g></g>
-          <path class="shut" d="M182 288Q194 298 206 296M258 288Q246 298 234 296" fill="none" stroke="#d8ff9a" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+          <g id="stare" class="eye"><g transform="translate(194 150)"><circle r="30" fill="url(#glow)"/><path d="M-15-7Q2-9 14 5Q-4 11-15-7Z" fill="#d8ff9a"/><path d="M-2-7Q2 0-1 7Q-5 0-2-7Z" fill="#02110b"/></g><g transform="translate(246 150) scale(-1 1)"><circle r="30" fill="url(#glow)"/><path d="M-15-7Q2-9 14 5Q-4 11-15-7Z" fill="#d8ff9a"/><path d="M-2-7Q2 0-1 7Q-5 0-2-7Z" fill="#02110b"/></g></g>
+          <path class="shut" d="M182 146Q194 156 206 154M258 146Q246 156 234 154" fill="none" stroke="#d8ff9a" stroke-width="2" stroke-linecap="round" opacity=".5"/>
         </g>
         <path d="M100 370C84 330 116 316 100 270C126 312 104 332 120 370ZM132 370C122 340 146 326 136 292C158 326 140 344 150 370ZM166 370C160 350 176 340 170 318C186 340 176 352 182 370Z" fill="#010d08"/>
         <g fill="none" stroke="#b9f5d5" stroke-width="1.5"><circle class="bub" style="animation-delay:-1s" cx="150" cy="330" r="5"/><circle class="bub" style="animation-delay:-4s" cx="176" cy="345" r="3"/><circle class="bub" style="animation-delay:-2.5s" cx="262" cy="340" r="6"/><circle class="bub" style="animation-delay:-5.6s" cx="300" cy="320" r="4"/><circle class="bub" style="animation-delay:-6.4s" cx="226" cy="350" r="4"/><circle class="bub" style="animation-delay:-3.2s" cx="128" cy="320" r="3"/><circle class="bub" style="animation-delay:-0.6s" cx="196" cy="352" r="6"/><circle class="bub" style="animation-delay:-1.8s" cx="282" cy="346" r="3"/><circle class="bub" style="animation-delay:-4.8s" cx="318" cy="318" r="6"/></g></g>
@@ -323,21 +323,21 @@ function drawSnake(part) {
   $('head').setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(Math.atan2(y - py, x - px) * 180 / Math.PI + 2).toFixed(2)})`);
 }
 
-// A shadow in the deep: eight arms rise around the clock and curl in at the tips.
+// A shadow in the deep: eight arms hang down around the clock and curl in at the tips.
 function drawKraken(t) {
   let arms = '', cups = '';
   for (let i = 0; i < 8; i++) {
     const n = i - 3.5, side = Math.sign(n), size = (178 + 14 * Math.sin(i * 2.4)) / 24;
-    let x = 220 + n * 12, y = 274;
+    let x = 220 + n * 12, y = 176;
     const one = [], two = [];
     for (let k = 0; k <= 24; k++) {
       const u = k / 24, w = 11 * (1 - u) ** .85 + .4;
-      const a = (-90 + n * 25 + side * (20 * u - 210 * u ** 3) + 24 * u * Math.sin(u * 4 - t + i * 1.9)) * Math.PI / 180;
+      const a = (90 - n * 25 - side * (20 * u - 210 * u ** 3) + 24 * u * Math.sin(u * 4 - t + i * 1.9)) * Math.PI / 180;
       const nx = -Math.sin(a), ny = Math.cos(a);
       one.push((x + nx * w).toFixed(1) + ' ' + (y + ny * w).toFixed(1));
       two.unshift((x - nx * w).toFixed(1) + ' ' + (y - ny * w).toFixed(1));
       if (k > 5 && k < 23) {
-        const r = w * .28, cx = x - nx * w * .45 * side, cy = y - ny * w * .45 * side;
+        const r = w * .28, cx = x + nx * w * .45 * side, cy = y + ny * w * .45 * side;
         cups += `M${(cx - r).toFixed(1)} ${cy.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
       }
       x += Math.cos(a) * size; y += Math.sin(a) * size;
@@ -348,7 +348,7 @@ function drawKraken(t) {
   $('cups').setAttribute('d', cups);
   // It slowly looms closer, then sinks back.
   const near = 1 + .05 * Math.sin(t * .35);
-  $('kraken').setAttribute('transform', `translate(220 300) scale(${near.toFixed(4)}) translate(-220 ${(-300 - 5 * Math.sin(t * .35)).toFixed(2)})`);
+  $('kraken').setAttribute('transform', `translate(220 150) scale(${near.toFixed(4)}) translate(-220 ${(-150 + 3 * Math.sin(t * .35)).toFixed(2)})`);
 }
 
 // Drawn on every screen refresh. Speed changes and jumps are eased so nothing snaps.
