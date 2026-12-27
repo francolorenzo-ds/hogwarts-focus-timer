@@ -2,96 +2,126 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pomodoro focus timer</title>
-<meta name="description" content="A Pomodoro focus timer shaped like a tomato kitchen timer. Start a 25 minute focus session, take short and long breaks, keep a small task list and see how many sessions you finished today and this week.">
+<title>Moggle focus timer</title>
+<meta name="description" content="Moggle is a playful Pomodoro focus timer. A fuzzy blue monster wears headphones while you focus, sips juice on short breaks and naps when you pause. Start 25 minute sessions, keep a small task list and see how many sessions you finished today and this week.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='13' fill='%23dd2f1c'/%3E%3Cpath d='M16 9 6 7l7-1 2-5 3 5 8 1z' fill='%231f6b3a'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 10 5 2l8 5zm20 0 1-8-8 5z' fill='%23ff5c93'/%3E%3Ccircle cx='16' cy='18' r='13' fill='%232d6bff'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='11' cy='16' r='5'/%3E%3Ccircle cx='21' cy='16' r='5'/%3E%3C/g%3E%3Ccircle cx='12' cy='17' r='2.5'/%3E%3Ccircle cx='20' cy='17' r='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Titan+One&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffb8a6,#2b0e0a);--ink:light-dark(#3b0d07,#ffe6dd);--panel:light-dark(#fff3ec,#401812);--line:light-dark(#e79a87,#74372b);--btn:light-dark(#3b0d07,#ffe6dd);--onbtn:light-dark(#fff3ec,#3b0d07);--fill:light-dark(#d42c1a,#ff6a52);--shade:light-dark(#ee9a86,#1b0705)}
+:root{color-scheme:light dark;--bg:light-dark(#ffd12e,#1b1a4d);--ink:light-dark(#16163f,#fff3cf);--panel:light-dark(#fff8e1,#2a2a6b);--line:light-dark(#d9a800,#5a5ab0);--btn:light-dark(#16163f,#ffd12e);--onbtn:light-dark(#fff8e1,#16163f);--fill:light-dark(#2d6bff,#6f9bff);--shade:light-dark(#e3b30f,#111038);--bead:light-dark(#fff3bd,#38388a);--pop:#ff5c93}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body[data-mode=short],body[data-mode=long]{--bg:light-dark(#aedfc0,#0b2618);--ink:light-dark(#0b2e1a,#ddf5e5);--panel:light-dark(#f0faf2,#153a27);--line:light-dark(#84c19b,#34694c);--btn:light-dark(#0b2e1a,#ddf5e5);--onbtn:light-dark(#f0faf2,#0b2e1a);--shade:light-dark(#8cc9a3,#06170e)}
+body[data-mode=short]{--bg:light-dark(#6fe0cf,#06383a);--panel:light-dark(#e9fcf8,#0f5253);--line:light-dark(#2fae9c,#2f8583);--shade:light-dark(#4cc4b2,#042627);--bead:light-dark(#d0f7f0,#17605f)}
+body[data-mode=long]{--bg:light-dark(#ffa9c6,#47122f);--panel:light-dark(#fff0f5,#661f47);--line:light-dark(#e0749b,#a04a77);--shade:light-dark(#ec86aa,#300a1f);--bead:light-dark(#ffdce8,#742a54);--pop:light-dark(#e0246a,#ff7fae)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,"Trebuchet MS",sans-serif;overflow-x:clip;transition:background .5s}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip;transition:background .5s}
 header,main{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
 header{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
-h1{font-size:22px;font-weight:600;margin:0}
-h2{font-size:20px;font-weight:600;margin:0}
+h1,h2,.main,#time,#zzz{font-family:"Titan One","Arial Rounded MT Bold",sans-serif;font-weight:400}
+h1{font-size:30px;line-height:1.1;margin:0}
+h2{font-size:21px;margin:0}
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding-bottom:40px;align-items:start}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;border:2px solid var(--line);border-radius:99px;background:none;padding:6px 18px;cursor:pointer;font-weight:500}
+button{min-height:44px;border:2px solid var(--line);border-radius:99px;background:none;padding:6px 18px;cursor:pointer;font-weight:800}
 button:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #timer{text-align:center}
 #modes{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 #modes button{border-color:transparent;padding-inline:14px}
 #modes [aria-pressed=true]{background:var(--panel)}
-#tomato{display:block;width:min(100%,470px);height:auto;margin:4px auto 0}
-#time{font:600 92px Fredoka,"Trebuchet MS",sans-serif;font-variant-numeric:tabular-nums}
+#buddy{display:block;width:min(100%,460px);height:auto;margin:4px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#time{font-size:62px}
+#beads circle{fill:var(--bead);transition:fill .4s}#beads .on{fill:var(--pop)}
+.sleep,.happy,.cool,.phones,.drink,.grin{display:none}
+[data-mode=focus] .phones,[data-mode=short] .drink,[data-mode=short] .happy,[data-mode=long] .cool,[data-mode=short] .grin,[data-mode=long] .grin,[data-run=nap] .sleep{display:inline}
+[data-mode=short] .open,[data-mode=long] .open,[data-mode=short] .calm,[data-mode=long] .calm,[data-run=nap] .open,[data-run=nap] .happy{display:none}
+[data-mode=long][data-run=nap] #all .sleep{display:none}
+#all{transform-origin:220px 386px}#eyes{transform-origin:220px 176px;animation:blink 5s infinite}
+[data-run=on] #all{animation:breathe 2.4s ease-in-out infinite}
+[data-run=on] #pupils{animation:look 9s ease-in-out infinite}
+#zzz{animation:drift 3s ease-in-out infinite}
+#buddy.poke #all{animation:wiggle .6s}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+@keyframes breathe{50%{transform:scale(1.015,.98)}}
+@keyframes look{0%,60%,100%{transform:none}68%,78%{transform:translate(-9px,3px)}84%,92%{transform:translate(8px,3px)}}
+@keyframes drift{50%{transform:translate(6px,-9px)}}
+@keyframes wiggle{20%{transform:scale(1.08,.88)}45%{transform:translateY(-14px) rotate(-4deg) scale(.95,1.06)}70%{transform:rotate(4deg)}}
+.bit{position:fixed;top:-20px;width:12px;height:18px;border-radius:4px;pointer-events:none;animation:fall 3s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 #now{margin:6px 0 14px;font-size:18px;overflow-wrap:anywhere}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .main{background:var(--btn);color:var(--onbtn);border-color:var(--btn);font-size:20px;padding-inline:38px}
 #go{min-width:150px;min-height:56px}
 .row button:not(.main){align-self:center}
-#cycle{margin:16px 0 0}
+#cycle{margin:8px 0 0}
+#pals{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pal,#week .got{background:radial-gradient(circle at 50% 50%,#16163f 2.4px,#fff 2.9px 5.4px,#0000 5.9px) calc(50% - 6.5px) 5px/13px 13px no-repeat,radial-gradient(circle at 50% 50%,#16163f 2.4px,#fff 2.9px 5.4px,#0000 5.9px) calc(50% + 6.5px) 5px/13px 13px no-repeat,var(--fill)}
+.pal{width:34px;height:30px;border-radius:16px 16px 10px 10px}.pal.off{background:var(--bead)}
 aside{display:grid;gap:18px}
 section{background:var(--panel);border-radius:22px;padding:20px}
 #tasks{list-style:none;margin:8px 0 12px;padding:0}
 #tasks li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
 #tasks .pick{flex:1;text-align:left;border:0;border-radius:8px;padding:8px;font-weight:400;overflow-wrap:anywhere}
-#tasks .cur .pick{font-weight:600}
+#tasks .cur .pick{font-weight:800}
 #tasks .done .pick{text-decoration:line-through;opacity:.7}
 #tasks .x{border:0;padding:0;width:44px;font-size:22px}
 #tasks label{display:grid;place-items:center;width:44px;height:44px;flex:none}
-input[type=checkbox]{width:22px;height:22px;accent-color:#1f6b3a;margin:0;flex:none}
+input[type=checkbox]{width:22px;height:22px;accent-color:#2d6bff;margin:0;flex:none}
 .tag{font-size:14px;white-space:nowrap}
-#add{display:flex;gap:8px}
+#add{display:flex;gap:8px}#add button{flex:none}::placeholder{color:inherit;opacity:.75}
 input[type=text],input[type=number]{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 12px;width:100%}
 #today{margin:4px 0 14px}
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:14px}
-#week div{display:grid;grid-template-rows:20px 64px 20px}
-#week i{align-self:end;justify-self:center;width:100%;max-width:34px;min-height:3px;border-radius:7px 7px 2px 2px;background:var(--fill)}
+#week div{display:grid;grid-template-rows:20px 84px 22px}
+#week i{align-self:end;justify-self:center;width:100%;max-width:34px;min-height:3px;border-radius:7px;background:var(--line)}
+#week .got{min-height:24px;border-radius:14px 14px 5px 5px}
 dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px))}
 dialog::backdrop{background:#0008}
 dialog label{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
 dialog input[type=number]{width:92px}
 .hint{font-size:14px;margin:4px 0 14px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--btn);color:var(--onbtn);border-radius:16px;padding:8px 18px;max-width:calc(100vw - 32px);width:max-content}
+#toast{position:fixed;left:50%;top:14px;z-index:2;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--btn);color:var(--onbtn);border-radius:16px;padding:8px 18px;max-width:calc(100vw - 32px);width:max-content}
 #toast button{border-color:currentColor}
-@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}#tomato{width:min(100%,370px)}}
-@media(prefers-reduced-motion:reduce){body{transition:none}}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}#buddy{width:min(100%,360px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body data-mode="focus">
-<header><h1>Pomodoro</h1><button id="openSet">Settings</button></header>
+<header><h1>Moggle</h1><button id="openSet">Settings</button></header>
 <main>
 <div id="timer">
   <div id="modes" role="group" aria-label="Session type">
     <button data-m="focus">Focus</button><button data-m="short">Short break</button><button data-m="long">Long break</button>
   </div>
-  <svg id="tomato" viewBox="0 0 440 392" role="img" aria-label="Tomato timer dial">
-    <defs>
-      <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4513a"/><stop offset="1" stop-color="#c92313"/></linearGradient>
-      <clipPath id="body"><path d="M220 82C260 58 330 60 372 104C414 148 416 232 384 292C354 348 290 372 220 372S86 348 56 292C24 232 26 148 68 104C110 60 180 58 220 82Z"/></clipPath>
-    </defs>
-    <ellipse cx="228" cy="368" rx="158" ry="18" fill="var(--shade)"/>
-    <g clip-path="url(#body)">
-      <rect width="440" height="392" fill="url(#skin)"/>
-      <path d="M390 90C400 230 330 340 150 380H440V90Z" fill="#a91a0d" opacity=".45"/>
-      <path d="M66 138C78 112 100 94 126 90C110 106 94 122 86 146C80 160 60 156 66 138Z" fill="#ff9c86"/>
-      <path d="M20 158Q220 208 420 158V212Q220 262 20 212Z" fill="#fff3ec"/>
-      <path d="M20 212Q220 262 420 212V218Q220 268 20 218Z" fill="#8f1509" opacity=".5"/>
-      <g id="dial" fill="#3b0d07" stroke="#3b0d07" font-family="Fredoka,sans-serif" font-size="19" font-weight="600" text-anchor="middle"></g>
+  <svg id="buddy" viewBox="0 0 440 440" role="img" aria-label="Moggle, a fuzzy blue monster with the timer on its belly">
+    <g id="beads"></g>
+    <ellipse cx="220" cy="386" rx="118" ry="12" fill="var(--shade)"/>
+    <g id="all">
+      <path d="M150 122C128 104 122 78 132 56C146 70 170 78 186 102ZM290 122C312 104 318 78 308 56C294 70 270 78 254 102Z" fill="#ff5c93"/>
+      <path d="M132 56C146 70 170 78 186 102L176 107C166 88 146 78 131 66ZM308 56C294 70 270 78 254 102L264 107C274 88 294 78 309 66Z" fill="#ffa3c1"/>
+      <ellipse cx="172" cy="374" rx="36" ry="17" fill="#ff5c93"/><ellipse cx="268" cy="374" rx="36" ry="17" fill="#ff5c93"/>
+      <path d="M352 222Q361 236 352 250Q359 262 350 270Q357 282 346 288Q351 300 340 304Q343 316 332 318Q334 331 322 331Q324 345 310 341Q310 355 296 350Q295 364 281 357Q276 368 264 362Q257 374 245 365Q235 375 220 366Q205 374 195 365Q183 372 176 362Q164 368 159 357Q145 364 144 350Q130 355 130 341Q116 345 118 331Q104 332 108 318Q97 316 100 304Q89 300 94 288Q82 283 90 270Q78 262 88 250Q76 236 88 222Q77 209 90 202Q84 190 94 184Q87 171 100 168Q95 155 108 154Q105 141 118 141Q118 129 130 131Q131 118 144 122Q147 111 159 115Q163 101 176 110Q182 97 195 107Q205 96 220 106Q235 97 245 107Q258 97 264 110Q277 102 281 115Q295 108 296 122Q310 117 310 131Q323 128 322 141Q335 141 332 154Q345 155 340 168Q352 171 346 184Q356 190 350 202Q360 210 352 222Z" fill="#2d6bff"/>
+      <path d="M345 170C352 262 316 340 220 362C300 376 352 320 354 240Z" fill="#1b48c4"/>
+      <path d="M100 172C108 150 120 134 138 124" fill="none" stroke="#86b0ff" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="220" cy="300" rx="116" ry="54" fill="#fff8e1"/>
+      <g class="open"><g id="eyes"><circle cx="174" cy="176" r="35" fill="#fff"/><circle cx="266" cy="176" r="35" fill="#fff"/>
+        <g id="pupils"><circle cx="180" cy="182" r="18" fill="#16163f"/><circle cx="260" cy="182" r="18" fill="#16163f"/><circle cx="187" cy="175" r="6" fill="#fff"/><circle cx="267" cy="175" r="6" fill="#fff"/></g></g></g>
+      <g class="sleep" fill="none" stroke="#16163f" stroke-width="8" stroke-linecap="round"><path d="M146 176Q174 200 202 176M238 176Q266 200 294 176"/></g>
+      <g class="happy" fill="none" stroke="#16163f" stroke-width="9" stroke-linecap="round"><path d="M148 186Q174 146 200 186M240 186Q266 146 292 186"/></g>
+      <g class="cool"><path d="M128 152H312L306 184Q300 206 268 206Q236 206 228 176H212Q204 206 172 206Q140 206 134 184Z" fill="#16163f"/><path d="M146 162H172L156 188ZM246 162H272L256 188Z" fill="#5a64b8"/></g>
+      <g fill="#ff8fb4"><ellipse cx="126" cy="216" rx="15" ry="9"/><ellipse cx="314" cy="216" rx="15" ry="9"/></g>
+      <path class="calm" d="M204 220Q220 234 236 220" fill="none" stroke="#16163f" stroke-width="7" stroke-linecap="round"/>
+      <g class="grin"><path d="M186 214H254Q250 244 220 244Q190 244 186 214Z" fill="#16163f"/><path d="M200 214H215V224Q207 229 200 224Z" fill="#fff"/><path d="M203 238Q220 226 237 238Q220 249 203 238Z" fill="#ff5c93"/></g>
+      <g class="phones"><path d="M92 176C84 62 356 62 348 176" fill="none" stroke="#16163f" stroke-width="15" stroke-linecap="round"/><rect x="66" y="150" width="38" height="70" rx="18" fill="#ff5c93"/><rect x="336" y="150" width="38" height="70" rx="18" fill="#ff5c93"/><rect x="66" y="150" width="13" height="70" rx="6.5" fill="#ffa3c1"/><rect x="361" y="150" width="13" height="70" rx="6.5" fill="#d63370"/></g>
+      <g class="drink"><path d="M372 218L384 172L402 166" fill="none" stroke="#ff5c93" stroke-width="7" stroke-linecap="round"/><path d="M338 212H404L395 286Q394 292 388 292H354Q348 292 347 286Z" fill="#fff8e1"/><path d="M340 230H402L395 286Q394 292 388 292H354Q348 292 347 286Z" fill="#ff9d2e"/><ellipse cx="346" cy="262" rx="24" ry="17" fill="#2d6bff"/></g>
+      <text id="time" x="220" y="322" text-anchor="middle" fill="#16163f" role="timer">25:00</text>
     </g>
-    <path d="M220 187L209 164H231Z" fill="#1f6b3a"/>
-    <path d="M220 84C190 74 160 86 134 118C138 86 156 68 184 62C162 54 142 56 122 64C146 38 180 36 206 52C206 36 200 22 190 12L212 4C222 18 228 34 230 50C256 32 292 36 316 62C294 56 276 56 258 64C286 72 302 90 306 120C284 90 252 76 220 84Z" fill="#1f6b3a"/>
-    <path d="M230 50C256 32 292 36 316 62C290 50 262 50 236 60Z" fill="#4c9a5f"/>
-    <text id="time" x="220" y="332" text-anchor="middle" fill="#fff3ec" role="timer">25:00</text>
+    <g class="sleep" id="zzz" fill="var(--ink)"><text x="318" y="104" font-size="26">z</text><text x="334" y="80" font-size="34">z</text></g>
   </svg>
   <p id="now"></p>
   <div class="row"><button id="go" class="main">Start</button></div>
   <div class="row" style="margin-top:12px"><button id="reset">Reset</button><button id="skip">Skip</button><button id="more">Add 5 min</button></div>
+  <div id="pals" aria-hidden="true"></div>
   <p id="cycle"></p>
   <p id="say" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>
 </div>
@@ -123,6 +153,19 @@ const fresh = () => ({mode: 'focus', running: false, endAt: 0, left: 25 * MIN, t
   tasks: [], cur: null, days: {}, draft: '',
   set: {focus: 25, short: 5, long: 15, every: 4, auto: false, sound: true, notify: false}});
 
+const BEADS = 30;
+const LINES = {
+  focus: ['Hey, that tickles! Back to work.', 'You are doing great. I am watching.', 'Poke me later, we are focusing.', 'One thing at a time, friend.'],
+  short: ['Slurp. Want some?', 'Stretch those arms!', 'Look at something far away.'],
+  long: ['This is the life.', 'Go outside, I will guard the tasks.', 'Snack time? Snack time.'],
+  nap: ['Zzz... five more minutes...', 'Huh? Are we starting again?']
+};
+$('beads').innerHTML = [...Array(BEADS)].map((_, i) => {
+  const a = (i + .5) / BEADS * 2 * Math.PI;
+  return `<circle cx="${(220 + 206 * Math.sin(a)).toFixed(1)}" cy="${(220 - 206 * Math.cos(a)).toFixed(1)}" r="${i % 5 === 4 ? 11 : 8}"/>`;
+}).join('');
+
+let shownBeads = -1, quip = '', quipTimer = 0;
 let S = load(), audio = null, toastTimer = 0, undoFn = null;
 
 // Saved data stays in this browser. The app still works if storage is blocked.
@@ -176,9 +219,10 @@ function finish() {
   const msg = was === 'focus' ? 'Focus session done. Time for a ' + NAMES[S.mode].toLowerCase() + '.' : 'Break is over. Ready to focus?';
   $('say').textContent = msg;
   toast(msg);
+  if (was === 'focus') confetti();
   if (S.set.sound) bell();
   if (S.set.notify && 'Notification' in window && Notification.permission === 'granted') {
-    try { new Notification('Pomodoro', {body: msg}); } catch {}
+    try { new Notification('Moggle', {body: msg}); } catch {}
   }
 }
 
@@ -195,6 +239,21 @@ function bell() {
   }
 }
 
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  for (let i = 0; i < 60; i++) {
+    const b = el('i', {className: 'bit', style: `left:${Math.random() * 100}%;background:${['#ff5c93', '#2d6bff', '#ffd12e', '#fff8e1', '#ff9d2e'][i % 5]};animation-delay:${Math.random()}s`});
+    document.body.append(b); setTimeout(() => b.remove(), 4200);
+  }
+}
+function poke() {
+  const lines = LINES[document.body.dataset.run === 'nap' ? 'nap' : S.mode].filter(l => l !== quip);
+  quip = lines[Math.floor(Math.random() * lines.length)];
+  $('buddy').classList.remove('poke'); void $('buddy').getBoundingClientRect(); $('buddy').classList.add('poke');
+  clearTimeout(quipTimer); quipTimer = setTimeout(() => { quip = ''; $('buddy').classList.remove('poke'); render(); }, 3500);
+  render();
+}
+
 function toast(text, undo) {
   $('toastText').textContent = text; undoFn = undo || null;
   $('undo').hidden = !undo; $('toast').hidden = false;
@@ -204,26 +263,28 @@ function toast(text, undo) {
 function drawTime() {
   const ms = left(), min = ms / MIN, text = clock(ms);
   $('time').textContent = text;
-  $('time').style.fontSize = text.length > 5 ? '76px' : '';
-  document.title = S.running || ms < S.total ? text + ' ' + NAMES[S.mode] : 'Pomodoro focus timer';
-  let out = '';
-  for (let m = Math.max(0, Math.ceil(min - 15)); m <= min + 15; m++) {
-    const a = (m - min) * Math.PI / 30, x = (220 + 196 * Math.sin(a)).toFixed(1), y = 160 + 24 * Math.cos(a), big = m % 5 === 0;
-    out += `<path d="M${x} ${(y + 5).toFixed(1)}v${big ? 13 : 8}" stroke-width="${big ? 3 : 1.5}"/>`;
-    if (big && Math.abs(Math.sin(a)) < .95) out += `<text x="${x}" y="${(y + 38).toFixed(1)}" stroke="none">${m}</text>`;
+  // Give every character its own slot so the digits do not jump about.
+  const w = text.length > 5 ? 37 : 44, x0 = 220 - (text.length - 1) * w / 2, colon = text.indexOf(':');
+  $('time').setAttribute('x', [...text].map((_, i) => x0 + i * w + (i < colon ? 6 : i > colon ? -6 : 0)).join(' '));
+  document.title = S.running || ms < S.total ? text + ' ' + NAMES[S.mode] : 'Moggle focus timer';
+  const on = Math.floor((1 - ms / S.total) * BEADS + .001);
+  if (on !== shownBeads) {
+    shownBeads = on;
+    [...$('beads').children].forEach((b, i) => b.classList.toggle('on', i < on));
   }
-  $('dial').innerHTML = out;
 }
 
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 
 function render() {
   document.body.dataset.mode = S.mode;
+  document.body.dataset.run = S.running ? 'on' : S.left < S.total ? 'nap' : 'ready';
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode));
   $('go').textContent = S.running ? 'Pause' : S.left < S.total ? 'Resume' : 'Start';
   const cur = S.tasks.find(t => t.id === S.cur);
-  $('now').textContent = S.mode !== 'focus' ? 'Step away from the screen for a bit.' : cur ? 'Working on: ' + cur.text : 'Pick a task, or just start.';
+  $('now').textContent = quip || (S.mode !== 'focus' ? (S.mode === 'short' ? 'Juice time. Step away from the screen.' : 'You earned a proper rest.') : cur ? 'Working on: ' + cur.text : 'Pick a task, or just start.');
   $('cycle').textContent = `${Math.min(S.cycle, S.set.every)} of ${S.set.every} focus sessions done before a long break`;
+  $('pals').innerHTML = [...Array(S.set.every)].map((_, i) => `<span class="pal${i < S.cycle ? '' : ' off'}"></span>`).join('');
 
   $('tasks').replaceChildren(...S.tasks.map(t => {
     const box = el('input', {type: 'checkbox', checked: t.done, ariaLabel: 'Done: ' + t.text, onchange() {
@@ -248,7 +309,7 @@ function render() {
   $('today').textContent = today.n ? `${plural(today.n, 'session')} today, ${plural(today.min, 'minute')} of focus` : 'No sessions finished today yet.';
   const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - 6 + i); return [d, (S.days[dayKey(d)] || {n: 0}).n]; });
   const max = Math.max(4, ...days.map(d => d[1]));
-  $('week').replaceChildren(...days.map(([d, n]) => el('div', {}, el('span', {textContent: n || ''}), el('i', {style: `height:${n / max * 100}%`}), el('span', {textContent: d.toLocaleDateString(undefined, {weekday: 'short'})}))));
+  $('week').replaceChildren(...days.map(([d, n]) => el('div', {}, el('span', {textContent: n || ''}), el('i', {className: n ? 'got' : '', style: `height:${n / max * 100}%`}), el('span', {textContent: d.toLocaleDateString(undefined, {weekday: 'short'})}))));
   drawTime();
 }
 
@@ -264,6 +325,7 @@ const toggle = act(() => { wakeAudio(); S.running ? pause() : start(); });
 const reset = act(() => setMode(S.mode));
 const skip = act(() => advance(false));
 $('go').onclick = toggle;
+$('buddy').onclick = poke;
 $('reset').onclick = reset;
 $('skip').onclick = skip;
 $('more').onclick = act(() => { S.total += 5 * MIN; S.running ? S.endAt += 5 * MIN : S.left += 5 * MIN; });

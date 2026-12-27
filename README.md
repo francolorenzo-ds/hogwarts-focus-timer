@@ -1,6 +1,6 @@
-# Pomodoro timer
+# Moggle focus timer
 
-A Pomodoro focus timer that runs in the browser. Open `index.html` to use it. There is nothing to install or build.
+A Pomodoro timer that runs in the browser, kept by Moggle, a fuzzy blue monster. Moggle wears headphones while you focus, drinks juice on short breaks and naps when you pause. Open `index.html` to use it. There is nothing to install or build.
 
 - Focus, short break and long break sessions, with a long break after every four focus sessions
 - Start, pause, reset, skip, and add five minutes
