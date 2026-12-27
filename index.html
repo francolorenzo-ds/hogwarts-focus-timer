@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Slytherin focus timer</title>
-<meta name="description" content="A Slytherin themed Pomodoro focus timer, made as a fan page. A silver serpent swims a lap around a dungeon window while you focus, and the shadow of a kraken looms in the lake behind the clock, and each finished session earns ten house points. Start 25 minute sessions, take breaks, keep a small task list with suggestions from a daily to-do page, and see your week in emeralds.">
+<meta name="description" content="A Slytherin themed Pomodoro focus timer, made as a fan page. A silver serpent swims a lap around a dungeon window while you focus, and the shadow of a kraken looms in the lake behind the clock, and each finished session earns ten house points. Start 25 minute sessions, take breaks, keep a small task list with suggestions from a daily to-do page, and look back at your house points by day, week, month or year.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e3d2c'/%3E%3Cpath d='M22 8q-10-5-11 2t9 6-2 9-9-1' fill='none' stroke='%23dfe8e3' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Mystery+Quest&display=swap">
@@ -79,11 +79,30 @@ h3{font:400 21px "Mystery Quest",Griffy,fantasy;color:var(--silver);margin:0 0 8
 #ideaList{display:flex;flex-wrap:wrap;gap:8px}
 #ideaList button{font:400 15px/1.3 Figtree,"Segoe UI",sans-serif;text-align:left;border-radius:22px;padding:8px 16px 8px 12px;display:flex;gap:9px;align-items:center;overflow-wrap:anywhere}
 #ideaList button::before{content:"+";font-size:22px;line-height:1;color:var(--gem)}
-#today{margin:4px 0 12px}
-#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:14px}
-#week div{display:grid;grid-template-rows:22px 84px 24px}
-#week i{align-self:end;justify-self:center;width:100%;max-width:30px;min-height:3px;background:var(--line)}
-#week .got{min-height:22px;clip-path:polygon(50% 0,100% 11px,100% 100%,0 100%,0 11px);background:linear-gradient(90deg,#8debb6 34%,#2fc878 35% 66%,#12854a 67%)}
+#views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0 8px}
+#views button{border-color:transparent;padding-inline:4px}
+#views [aria-pressed=true]{background:var(--bg);border-color:var(--line)}
+#nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#nav button{width:44px;padding:0;font-size:28px;line-height:1}
+#nav button:disabled{opacity:.3;cursor:default}
+#when{font-weight:600;text-align:center}
+#points{font:400 40px/1.1 "Mystery Quest",Griffy,fantasy;color:var(--gem);text-align:center;margin:12px 0 0}
+#today{margin:2px 0 14px;text-align:center}
+.bars{display:grid;gap:6px;text-align:center;font-size:14px}
+.bars button{all:unset;cursor:pointer;display:grid;grid-template-rows:22px 84px 26px;border-radius:6px;font:400 14px Figtree,"Segoe UI",sans-serif;text-align:center}
+.bars button:hover,.bars .here{background:var(--off)}
+.bars button:focus-visible,.cal button:focus-visible{outline:3px solid var(--gem)}
+.bars i{align-self:end;justify-self:center;width:calc(100% - 6px);max-width:30px;min-height:3px;background:var(--line)}
+.bars .got{min-height:22px;clip-path:polygon(50% 0,100% 11px,100% 100%,0 100%,0 11px);background:linear-gradient(90deg,#8debb6 34%,#2fc878 35% 66%,#12854a 67%)}
+.year{gap:2px}.year button{font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px}
+.cal button{min-height:44px;padding:0;border-color:transparent;background:var(--bg);font:400 15px Figtree,"Segoe UI",sans-serif}
+.cal .g1{background:#12633d}.cal .g2{background:#178a50;color:#fff}.cal .g3{background:#2fc878;color:#04160e;font-weight:700}
+.cal .here{border-color:var(--silver)}
+.cal button:disabled{opacity:.35;cursor:default}
+.gems{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:32px}
+#jump{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+#jump input{flex:1 1 150px;min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 12px;font-family:Figtree,"Segoe UI",sans-serif}
 dialog{color:var(--ink);width:min(430px,calc(100vw - 32px))}
 dialog::backdrop{background:#000a}
 dialog label{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
@@ -165,7 +184,12 @@ dialog input[type=number]{width:92px}
     <form id="add"><input type="text" id="newTask" aria-label="New task" placeholder="What will you work on?" maxlength="120" autocomplete="off"><button class="main" style="font-size:21px;padding-inline:20px">Add</button></form>
     <div id="ideas" hidden><h3 id="ideasT"></h3><div id="ideaList"></div></div>
   </section>
-  <section><h2>House points</h2><p id="today"></p><div id="week"></div></section>
+  <section><h2>House points</h2>
+    <div id="views" role="group" aria-label="Period"><button data-v="day">Day</button><button data-v="week">Week</button><button data-v="month">Month</button><button data-v="year">Year</button></div>
+    <div id="nav"><button id="older" aria-label="Earlier">‹</button><strong id="when" aria-live="polite"></strong><button id="newer" aria-label="Later">›</button></div>
+    <p id="points"></p><p id="today"></p><div id="chart"></div>
+    <div id="jump"><label for="pick">Go to a date</label><input type="date" id="pick"><button id="now2">Today</button></div>
+  </section>
 </aside>
 </main>
 <dialog id="set" aria-labelledby="setT"><form method="dialog">
@@ -245,6 +269,7 @@ function finish() {
     const t = S.tasks.find(t => t.id === S.cur);
     if (t) t.n++;
   }
+  sendDays();
   advance(true);
   if (S.set.auto && !late) start();
   save(); render();
@@ -421,12 +446,127 @@ function render() {
   if (!S.tasks.length) $('tasks').append(el('li', {textContent: 'No tasks yet. Add one to keep count of its sessions.', style: 'border:0;padding:8px 0'}));
 
   renderIdeas();
-  const today = S.days[dayKey(Date.now())] || {n: 0, min: 0};
-  $('today').textContent = today.n ? `${plural(today.n, 'session')} today, ${plural(today.min, 'minute')} of focus. ${today.n * 10} points to Slytherin.` : 'No points yet today. Each finished session earns ten.';
-  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - 6 + i); return [d, (S.days[dayKey(d)] || {n: 0}).n]; });
-  const max = Math.max(4, ...days.map(d => d[1]));
-  $('week').replaceChildren(...days.map(([d, n]) => el('div', {}, el('span', {textContent: n || ''}), el('i', {className: n ? 'got' : '', style: `height:${n / max * 100}%`}), el('span', {textContent: d.toLocaleDateString(undefined, {weekday: 'short'})}))));
+  renderPoints();
   drawTime();
+}
+
+// ---- House points ----
+// S.days holds the sessions finished on this device. Those from other devices come from the account.
+let others = {}, view = ['day', 'week', 'month', 'year'].includes(S.view) ? S.view : 'week', viewDay = dayKey(Date.now());
+const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const shift = (k, n) => { const d = toDate(k); d.setDate(d.getDate() + n); return dayKey(d); };
+const dayTotal = k => { const a = S.days[k] || {n: 0, min: 0}, b = others[k] || {n: 0, min: 0}; return {n: a.n + b.n, min: a.min + b.min}; };
+const fmt = (k, o) => toDate(k).toLocaleDateString(undefined, o);
+
+function period(v, k) {
+  const d = toDate(k), y = d.getFullYear(), m = d.getMonth();
+  if (v === 'week') { const a = shift(k, -((d.getDay() + 6) % 7)); return [a, shift(a, 6)]; }
+  if (v === 'month') return [dayKey(new Date(y, m, 1, 12)), dayKey(new Date(y, m + 1, 0, 12))];
+  if (v === 'year') return [y + '-01-01', y + '-12-31'];
+  return [k, k];
+}
+function totalOf([a, b]) {
+  const sum = {n: 0, min: 0};
+  for (const k of new Set([...Object.keys(S.days), ...Object.keys(others)])) if (k >= a && k <= b) { const t = dayTotal(k); sum.n += t.n; sum.min += t.min; }
+  return sum;
+}
+function step(by) {
+  if (view === 'day') viewDay = shift(viewDay, by);
+  else if (view === 'week') viewDay = shift(viewDay, 7 * by);
+  else {
+    // Keep the day of the month where the new month has it.
+    const d = toDate(viewDay), day = d.getDate();
+    d.setDate(1); d.setMonth(d.getMonth() + by * (view === 'year' ? 12 : 1));
+    d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()));
+    viewDay = dayKey(d);
+  }
+  if (viewDay > dayKey(Date.now())) viewDay = dayKey(Date.now());
+  renderPoints();
+}
+function openView(v, k) { view = S.view = v; if (k) viewDay = k; save(); renderPoints(); }
+const minutes = min => min < 120 ? plural(min, 'minute') : `${Math.floor(min / 60)} h ${min % 60 ? min % 60 + ' min' : ''}`.trim();
+const short = p => p < 1000 ? p : (p / 1000).toFixed(1).replace('.0', '') + 'k';
+
+function renderPoints() {
+  const today = dayKey(Date.now()), range = period(view, viewDay), [a, b] = range, sum = totalOf(range);
+  document.querySelectorAll('#views button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === view));
+  const current = today >= a && today <= b;
+  const sameYear = a.slice(0, 4) === today.slice(0, 4), md = {month: 'short', day: 'numeric'};
+  $('when').textContent = view === 'day' ? (current ? 'Today, ' + fmt(a, md) : fmt(a, {weekday: 'short', ...md, year: 'numeric'}))
+    : view === 'week' ? (current ? 'This week' : fmt(a, md) + ' to ' + fmt(b, sameYear ? md : {...md, year: 'numeric'}))
+    : view === 'month' ? fmt(a, {month: 'long', year: 'numeric'}) : a.slice(0, 4);
+  $('newer').disabled = current;
+  $('now2').hidden = current && viewDay === today;
+  $('points').textContent = plural(sum.n * 10, 'point');
+  $('today').textContent = sum.n ? `${plural(sum.n, 'session')}, ${minutes(sum.min)} of focus` : current ? 'Each finished session earns ten.' : 'No sessions finished.';
+  if ($('pick') !== document.activeElement) $('pick').value = viewDay;
+  $('pick').max = today;
+
+  const bar = (t, max, label, name, here, open, off) => {
+    const x = el('button', {type: 'button', className: here ? 'here' : '', ariaLabel: name + ': ' + plural(t.n * 10, 'point'), disabled: off, onclick: open},
+      el('span', {textContent: t.n ? short(t.n * 10) : ''}), el('i', {className: t.n ? 'got' : '', style: `height:${t.n / max * 100}%`}), el('span', {textContent: label}));
+    return x;
+  };
+  let out;
+  if (view === 'day') {
+    out = el('div', {className: 'gems'}, ...[...Array(Math.min(sum.n, 40))].map(() => el('span', {className: 'pal'})));
+  } else if (view === 'week') {
+    const ks = [...Array(7)].map((_, i) => shift(a, i)), max = Math.max(4, ...ks.map(k => dayTotal(k).n));
+    out = el('div', {className: 'bars', style: 'grid-template-columns:repeat(7,minmax(0,1fr))'}, ...ks.map(k =>
+      bar(dayTotal(k), max, fmt(k, {weekday: 'short'}), fmt(k, {weekday: 'long', ...md}), k === viewDay, () => openView('day', k), k > today)));
+  } else if (view === 'month') {
+    const lead = (toDate(a).getDay() + 6) % 7, days = +b.slice(8);
+    out = el('div', {className: 'cal'}, ...[...Array(7)].map((_, i) => el('span', {textContent: fmt(shift('2024-01-01', i), {weekday: 'narrow'})})),
+      ...[...Array(lead)].map(() => el('span', {})),
+      ...[...Array(days)].map((_, i) => {
+        const k = shift(a, i), n = dayTotal(k).n;
+        return el('button', {type: 'button', textContent: i + 1, disabled: k > today, className: (n ? 'g' + (n > 5 ? 3 : n > 2 ? 2 : 1) : '') + (k === viewDay ? ' here' : ''),
+          ariaLabel: fmt(k, md) + ': ' + plural(n * 10, 'point'), title: plural(n * 10, 'point'), onclick: () => openView('day', k)});
+      }));
+  } else {
+    const ms = [...Array(12)].map((_, i) => a.slice(0, 5) + String(i + 1).padStart(2, '0') + '-01'), ts = ms.map(k => totalOf(period('month', k))), max = Math.max(4, ...ts.map(t => t.n));
+    out = el('div', {className: 'bars year', style: 'grid-template-columns:repeat(12,minmax(0,1fr))'}, ...ms.map((k, i) =>
+      bar(ts[i], max, fmt(k, {month: 'narrow'}), fmt(k, {month: 'long'}), k.slice(0, 7) === viewDay.slice(0, 7), () => openView('month', viewDay.startsWith(k.slice(0, 7)) ? viewDay : k), k > today)));
+  }
+  $('chart').replaceChildren(out);
+}
+document.querySelectorAll('#views button').forEach(x => x.onclick = () => openView(x.dataset.v));
+$('older').onclick = () => step(-1);
+$('newer').onclick = () => step(1);
+$('now2').onclick = () => { viewDay = dayKey(Date.now()); renderPoints(); };
+$('pick').onchange = () => {
+  const k = $('pick').value;
+  if (/^[12]\d{3}-\d{2}-\d{2}$/.test(k) && k <= dayKey(Date.now())) { viewDay = k; renderPoints(); }
+};
+
+// Each device keeps its own document, history/<device>, so two devices never overwrite each other.
+let account = null, sending = Promise.resolve(), sent = '';
+if (!S.device) { S.device = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); save(); }
+function sendDays() {
+  if (!account || !Object.keys(S.days).length) return;
+  sending = sending.then(async () => {
+    const text = JSON.stringify(S.days);
+    if (text === sent) return;
+    try { await account.doc('history/' + S.device).set({days: JSON.parse(text)}); sent = text; } catch {}
+  });
+}
+function connectHistory(db) {
+  let first = true;
+  db.collection('history').onSnapshot(s => {
+    const sum = {};
+    for (const doc of s.docs) {
+      const days = (doc.data() || {}).days || {};
+      if (doc.id === S.device) continue;
+      for (const [k, v] of Object.entries(days)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !(v.n > 0)) continue;
+        const t = sum[k] || (sum[k] = {n: 0, min: 0});
+        t.n += +v.n; t.min += +v.min || 0;
+      }
+    }
+    others = sum;
+    renderPoints();
+    if (first && !s.metadata.fromCache) { first = false; account = db; sendDays(); }
+  }, () => {});
 }
 
 // Suggestions copied from the owner's Daily todo page into this page's own database:
@@ -451,7 +591,9 @@ function readIdeas(v) {
 }
 if (window.claude && typeof window.claude.use === 'function') {
   window.claude.use('db').then(db => {
-    if (db) db.doc('suggestions/today').onSnapshot(s => readIdeas(s.exists ? s.data() : null), () => {});
+    if (!db) return;
+    connectHistory(db);
+    db.doc('suggestions/today').onSnapshot(s => readIdeas(s.exists ? s.data() : null), () => {});
   }).catch(() => {});
 }
 
@@ -459,7 +601,7 @@ let shownDay = dayKey(Date.now());
 function tick() {
   if (S.running && Date.now() >= S.endAt) return finish();
   if (S.running) drawTime();
-  if (dayKey(Date.now()) !== shownDay) { shownDay = dayKey(Date.now()); render(); }
+  if (dayKey(Date.now()) !== shownDay) { if (viewDay === shownDay) viewDay = dayKey(Date.now()); shownDay = dayKey(Date.now()); render(); }
 }
 
 const act = fn => () => { fn(); save(); render(); };

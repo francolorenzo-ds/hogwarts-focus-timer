@@ -5,8 +5,8 @@ A Pomodoro timer that runs in the browser, with a Slytherin theme. A silver serp
 - Focus, short break and long break sessions, with a long break after every four focus sessions
 - Start, pause, reset, skip, and add five minutes
 - A task list that counts the sessions spent on each task
-- Sessions finished today and over the last seven days
+- House points by day, week, month or year, with a date picker
 - Adjustable lengths, automatic start, a bell and desktop notifications
 - Shortcuts: Space starts or pauses, R resets, S skips
 
-Your settings, tasks and history are saved in your browser only. They do not sync between devices.
+Your settings and tasks are saved in your browser only. When the page runs as a Claude artifact, house points are also saved to its database, so they add up across devices.
