@@ -1,4 +1,6 @@
-# Wizard house focus timer
+![Hogwarts focus timer: four round clocks, one for each house, with a lion, a badger, an eagle and a snake](banner.png)
+
+# Hogwarts focus timer
 
 A Pomodoro timer that runs in the browser. Pick Gryffindor, Hufflepuff, Ravenclaw or Slytherin and the whole page changes: colours, the animal that laps the clock, and the creature in the window. This is an unofficial fan theme with its own artwork. Open `index.html` to use it. There is nothing to install or build.
 
