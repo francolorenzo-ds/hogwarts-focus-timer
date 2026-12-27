@@ -6,6 +6,9 @@ A Pomodoro timer that runs in the browser, with a Slytherin theme. A silver serp
 - Start, pause, reset, skip, and add five minutes
 - A task list that counts the sessions spent on each task
 - House points by day, week, month or year, with a date picker
+- A daily goal with a streak, and ranks that unlock snake colours and lake creatures
+- Lake, rain and fire sounds, made in the browser
+- Keeps the screen on during a session, where the browser allows it
 - Adjustable lengths, automatic start, a bell and desktop notifications
 - Shortcuts: Space starts or pauses, R resets, S skips
 
