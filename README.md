@@ -16,6 +16,20 @@ A Pomodoro timer that runs in the browser. Pick Gryffindor, Hufflepuff, Ravencla
 - Adjustable lengths, automatic start, a bell and desktop notifications
 - Shortcuts: Space starts or pauses, R resets, S skips
 
+## Screenshots
+
+|                                             Gryffindor                                             |                                                 Hufflepuff                                                  |
+| :------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------: |
+| ![Gryffindor: a lion laps the clock, with a dragon in the window](docs/screenshots/gryffindor.png) | ![Hufflepuff: a badger laps the clock, with snapping plants in the window](docs/screenshots/hufflepuff.png) |
+|                                           **Ravenclaw**                                            |                                                **Slytherin**                                                |
+|  ![Ravenclaw: an eagle laps the clock, with an owl in the window](docs/screenshots/ravenclaw.png)  |      ![Slytherin: a snake laps the clock, with a kraken in the window](docs/screenshots/slytherin.png)      |
+
+It fits phones too:
+
+|                                  Focus                                  |                                          Long break                                          |                               House points                               |
+| :---------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------: |
+| ![Slytherin focus session on a phone](docs/screenshots/phone-focus.png) | ![Ravenclaw long break on a phone, with a castle at night](docs/screenshots/phone-break.png) | ![A month of house points on a phone](docs/screenshots/phone-points.png) |
+
 ## Getting started
 
 Download or clone the repository and open `index.html` in a browser. There is nothing to install or build. Keep the folder together, because the page loads its styles and scripts from `css/` and `js/`.
