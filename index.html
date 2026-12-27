@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Slytherin focus timer</title>
-<meta name="description" content="A wizard school Pomodoro focus timer, made as a fan page. Pick one of four houses with the crest icons: each has its own colours, an animal that laps the round clock while you focus (snake, lion, eagle or badger) and a creature in the window. Finished sessions earn house points, streaks and ranks that unlock rewards. It has a task list with suggestions, background sounds, and points by day, week, month or year.">
+<meta name="description" content="A wizard school Pomodoro focus timer, made as a fan page. Pick one of four houses with the crest icons: each has its own colours, an animal that laps the round clock while you focus (snake, lion, eagle or badger) and a creature in the window. Finished sessions earn house points, streaks and ranks that unlock rewards. It has a task list, background sounds, and points by day, week, month or year.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e3d2c'/%3E%3Cpath d='M22 8q-10-5-11 2t9 6-2 9-9-1' fill='none' stroke='%23dfe8e3' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Mystery+Quest&display=swap">
@@ -74,11 +74,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gem);margin:0;fle
 #add{display:flex;gap:8px}#add button{flex:none}
 ::placeholder{color:inherit;opacity:.72}
 input[type=text],input[type=number]{min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 12px;width:100%}
-#ideas{margin-top:20px}
 h3{font:400 21px "Mystery Quest",Griffy,fantasy;color:var(--silver);margin:0 0 8px}
-#ideaList{display:flex;flex-wrap:wrap;gap:8px}
-#ideaList button{font:400 15px/1.3 Figtree,"Segoe UI",sans-serif;text-align:left;border-radius:22px;padding:8px 16px 8px 12px;display:flex;gap:9px;align-items:center;overflow-wrap:anywhere}
-#ideaList button::before{content:"+";font-size:22px;line-height:1;color:var(--gem)}
 #views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0 8px}
 #views button{border-color:transparent;padding-inline:4px}
 #views [aria-pressed=true]{background:var(--bg);border-color:var(--line)}
@@ -318,7 +314,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-c
 <aside>
   <section><h2>Tasks</h2><ul id="tasks"></ul>
     <form id="add"><input type="text" id="newTask" aria-label="New task" placeholder="What will you work on?" maxlength="120" autocomplete="off"><button class="main" style="font-size:21px;padding-inline:20px">Add</button></form>
-    <div id="ideas" hidden><h3 id="ideasT"></h3><div id="ideaList"></div></div>
   </section>
   <section id="goalBox"><h2>Daily goal</h2>
     <div id="goalSet"><button id="less" aria-label="Lower the goal">−</button><strong id="goalN"></strong><button id="raise" aria-label="Raise the goal">+</button></div>
@@ -873,7 +868,6 @@ function render() {
   }));
   if (!S.tasks.length) $('tasks').append(el('li', {textContent: 'No tasks yet. Add one to keep count of its sessions.', style: 'border:0;padding:8px 0'}));
 
-  renderIdeas();
   renderProgress();
   renderSounds();
   keepAwake();
@@ -1083,32 +1077,11 @@ function connectHistory(db) {
   }, () => {});
 }
 
-// Suggestions copied from the owner's Daily todo page into this page's own database:
-// suggestions/today = {date: 'YYYY-MM-DD', items: [{id, name, kind: 'task' | 'habit'}]}
-let ideas = null;
-const taken = i => S.tasks.some(t => t.src === i.id && (!t.done || t.srcDay === ideas.date));
-function renderIdeas() {
-  const open = ideas ? ideas.items.filter(i => !taken(i)) : [];
-  $('ideas').hidden = !open.length;
-  if (!open.length) return;
-  const [y, m, d] = ideas.date.split('-').map(Number);
-  $('ideasT').textContent = ideas.date === dayKey(Date.now()) ? 'From your Daily todo' : 'From your Daily todo on ' + new Date(y, m - 1, d).toLocaleDateString(undefined, {weekday: 'long', month: 'short', day: 'numeric'});
-  $('ideaList').replaceChildren(...open.map(i => el('button', {type: 'button', textContent: i.name, ariaLabel: 'Add task: ' + i.name, onclick() {
-    addTask(i.name, {src: i.id, srcDay: ideas.date});
-    ($('ideaList').querySelector('button') || $('newTask')).focus({preventScroll: true});
-  }})));
-}
-function readIdeas(v) {
-  const ok = v && /^\d{4}-\d{2}-\d{2}$/.test(v.date) && Array.isArray(v.items);
-  ideas = ok ? {date: v.date, items: v.items.filter(i => i && i.id && i.name).slice(0, 20).map(i => ({id: String(i.id), name: String(i.name).slice(0, 120)}))} : null;
-  renderIdeas();
-}
 if (window.claude && typeof window.claude.use === 'function') {
   window.claude.use('db').then(db => {
     if (!db) return;
     connectHistory(db);
     connectGoal(db);
-    db.doc('suggestions/today').onSnapshot(s => readIdeas(s.exists ? s.data() : null), () => {});
   }).catch(() => {});
 }
 
@@ -1131,8 +1104,8 @@ $('more').onclick = act(() => { S.total += 5 * MIN; S.running ? S.endAt += 5 * M
 document.querySelectorAll('#modes button').forEach(b => b.onclick = act(() => { if (b.dataset.m !== S.mode) setMode(b.dataset.m); }));
 $('undo').onclick = () => { if (undoFn) undoFn(); undoFn = null; $('toast').hidden = true; save(); render(); };
 
-function addTask(text, from) {
-  const t = {id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), text, n: 0, done: false, ...from};
+function addTask(text) {
+  const t = {id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), text, n: 0, done: false};
   S.tasks.push(t); if (!S.cur) S.cur = t.id;
   save(); render();
 }
