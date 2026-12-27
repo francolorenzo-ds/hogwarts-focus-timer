@@ -1,4 +1,13 @@
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { test, expect, passMinutes } = require('./app');
+
+test('works when index.html is opened straight from its folder', async ({ page, open }) => {
+  await open({}, pathToFileURL(path.join(__dirname, '..', 'index.html')).href);
+  await page.click('#go');
+  await passMinutes(page, 10);
+  await expect(page.locator('#time')).toHaveText(/^(15:00|14:5\d)$/);
+});
 
 test('counts down, pauses and keeps its place after a reload', async ({ page, open }) => {
   await open();
