@@ -1,0 +1,677 @@
+/* Layout, text, buttons and panels. Colours come from the variables in houses.css. */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    400 16px/1.5 Figtree,
+    'Segoe UI',
+    sans-serif;
+  overflow-x: clip;
+  transition: background-color 0.8s;
+  background: var(--bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96'%3E%3Cpath d='M0 1H160M0 49H160M40 1V49M120 49V96' stroke='%23000' stroke-opacity='.16' stroke-width='2' fill='none'/%3E%3Cpath d='M0 3H160M0 51H160' stroke='%23fff' stroke-opacity='.035' stroke-width='2'/%3E%3C/svg%3E");
+}
+header,
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding-inline: max(16px, 4vw);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+}
+h1,
+h2,
+button,
+#time,
+#now,
+#toast,
+dialog label {
+  font-family: 'Mystery Quest', Griffy, fantasy;
+  font-weight: 400;
+}
+h1 {
+  font-size: 36px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--silver);
+}
+h2 {
+  font-size: 27px;
+  margin: 0;
+  color: var(--silver);
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 40px;
+  align-items: start;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  font-family: 'Mystery Quest', Griffy, fantasy;
+  font-weight: 400;
+}
+button,
+dialog label {
+  font-size: 19px;
+}
+#tasks button,
+dialog input {
+  font-family: Figtree, 'Segoe UI', sans-serif;
+}
+#tasks .pick {
+  font-size: 16px;
+}
+button {
+  min-height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  padding: 6px 18px;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--silver);
+}
+:focus-visible {
+  outline: 3px solid var(--gem);
+  outline-offset: 3px;
+}
+#timer {
+  text-align: center;
+}
+#modes {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#modes button {
+  border-color: transparent;
+  padding-inline: 13px;
+}
+#modes [aria-pressed='true'] {
+  background: var(--panel);
+  border-color: var(--line);
+}
+#serpent {
+  display: block;
+  width: min(100%, 470px);
+  height: auto;
+  margin: 8px auto 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#time {
+  font-size: 82px;
+  paint-order: stroke;
+  stroke: var(--tk, #04160e);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+#ticks .on {
+  stroke: var(--gem);
+  stroke-width: 3;
+}
+#now {
+  margin: 8px 0 14px;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.main {
+  background: var(--silver);
+  color: var(--on, #06231a);
+  border-color: var(--silver);
+  font-size: 26px;
+  padding-inline: 38px;
+}
+.main:hover {
+  background: var(--mh, #fff);
+}
+#go {
+  min-width: 160px;
+  min-height: 56px;
+}
+#pals {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.pal {
+  width: 26px;
+  height: 32px;
+  clip-path: polygon(50% 0, 100% 28%, 100% 72%, 50% 100%, 0 72%, 0 28%);
+  background: linear-gradient(115deg, var(--g1, #a5f3c8) 32%, var(--g2, #2fc878) 33% 62%, var(--g3, #12854a) 63%);
+}
+.pal.off {
+  background: var(--off);
+}
+#cycle {
+  margin: 8px 0 0;
+}
+aside {
+  display: grid;
+  gap: 22px;
+}
+section,
+dialog {
+  background: var(--panel);
+  border: 1.5px solid var(--silver);
+  outline: 1.5px solid var(--line);
+  outline-offset: -8px;
+  border-radius: 4px;
+  padding: 24px;
+}
+#tasks {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+}
+#tasks li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--off);
+}
+#tasks .pick {
+  flex: 1;
+  text-align: left;
+  border: 0;
+  padding: 8px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+#tasks .cur .pick {
+  font-weight: 700;
+}
+#tasks .done .pick {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+#tasks .x {
+  border: 0;
+  padding: 0;
+  width: 44px;
+  font-size: 24px;
+}
+#tasks label {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--gem);
+  margin: 0;
+  flex: none;
+}
+.tag {
+  font-size: 14px;
+  white-space: nowrap;
+}
+#add {
+  display: flex;
+  gap: 8px;
+}
+#add button {
+  flex: none;
+}
+::placeholder {
+  color: inherit;
+  opacity: 0.72;
+}
+input[type='text'],
+input[type='number'] {
+  min-height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 6px 12px;
+  width: 100%;
+}
+h3 {
+  font:
+    400 21px 'Mystery Quest',
+    Griffy,
+    fantasy;
+  color: var(--silver);
+  margin: 0 0 8px;
+}
+#views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0 8px;
+}
+#views button {
+  border-color: transparent;
+  padding-inline: 4px;
+}
+#views [aria-pressed='true'] {
+  background: var(--bg);
+  border-color: var(--line);
+}
+#nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#nav button {
+  width: 44px;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+}
+#nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#when {
+  font-weight: 600;
+  text-align: center;
+}
+#points {
+  font:
+    400 40px/1.1 'Mystery Quest',
+    Griffy,
+    fantasy;
+  color: var(--gem);
+  text-align: center;
+  margin: 12px 0 0;
+}
+#today {
+  margin: 2px 0 14px;
+  text-align: center;
+}
+.bars {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  font-size: 14px;
+}
+.bars button {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  grid-template-rows: 22px 84px 26px;
+  border-radius: 6px;
+  font:
+    400 14px Figtree,
+    'Segoe UI',
+    sans-serif;
+  text-align: center;
+}
+.bars button:hover,
+.bars .here {
+  background: var(--off);
+}
+.bars button:focus-visible,
+.cal button:focus-visible {
+  outline: 3px solid var(--gem);
+}
+.bars i {
+  align-self: end;
+  justify-self: center;
+  width: calc(100% - 6px);
+  max-width: 30px;
+  min-height: 3px;
+  background: var(--line);
+}
+.bars .got {
+  min-height: 22px;
+  clip-path: polygon(50% 0, 100% 11px, 100% 100%, 0 100%, 0 11px);
+  background: linear-gradient(90deg, var(--g1, #8debb6) 34%, var(--g2, #2fc878) 35% 66%, var(--g3, #12854a) 67%);
+}
+.year {
+  gap: 2px;
+}
+.year button {
+  font-size: 13px;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-size: 14px;
+}
+.cal button {
+  min-height: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: var(--bg);
+  font:
+    400 15px Figtree,
+    'Segoe UI',
+    sans-serif;
+}
+.cal .g1 {
+  background: var(--c1, #12633d);
+}
+.cal .g2 {
+  background: var(--c2, #178a50);
+  color: var(--c2t, #fff);
+}
+.cal .g3 {
+  background: var(--c3, #2fc878);
+  color: var(--c3t, #04160e);
+  font-weight: 700;
+}
+.cal .here {
+  border-color: var(--silver);
+}
+.cal button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.gems {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 32px;
+}
+#jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+#jump input {
+  flex: 1 1 150px;
+  min-height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 6px 12px;
+  font-family: Figtree, 'Segoe UI', sans-serif;
+}
+dialog {
+  color: var(--ink);
+  width: min(430px, calc(100vw - 32px));
+}
+dialog::backdrop {
+  background: #000a;
+}
+dialog label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+}
+dialog input[type='number'] {
+  width: 92px;
+}
+.hint {
+  font-size: 14px;
+  margin: 4px 0 14px;
+}
+#toast {
+  font-size: 20px;
+  position: fixed;
+  left: 50%;
+  top: 14px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--silver);
+  color: var(--on, #06231a);
+  border-radius: 6px;
+  padding: 8px 18px;
+  max-width: calc(100vw - 32px);
+  width: max-content;
+}
+#toast button {
+  border-color: currentColor;
+}
+header {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+#houses {
+  display: flex;
+  gap: 6px;
+}
+#houses button {
+  border: 2px solid transparent;
+  background: none;
+  padding: 3px;
+  width: 48px;
+  height: 54px;
+  border-radius: 10px;
+  opacity: 0.72;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+#houses svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#houses button:hover,
+#houses [aria-pressed='true'] {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+#houses [aria-pressed='true'] {
+  border-color: var(--gem);
+  background: var(--panel);
+}
+main {
+  grid-template-rows: auto 1fr;
+}
+aside {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+#sounds {
+  margin-top: 26px;
+}
+#sounds h2 {
+  margin-bottom: 10px;
+}
+#sounds [aria-pressed='true'] {
+  background: var(--panel);
+  border-color: var(--silver);
+}
+#volRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 8px;
+}
+#vol {
+  width: min(240px, 60%);
+  height: 32px;
+  accent-color: var(--gem);
+}
+#goalSet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 10px 0 14px;
+}
+#goalSet button {
+  width: 44px;
+  padding: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+#goalN,
+#rank {
+  font:
+    400 32px/1.1 'Mystery Quest',
+    Griffy,
+    fantasy;
+  min-width: 150px;
+  text-align: center;
+}
+.meter {
+  height: 16px;
+  border-radius: 9px;
+  background: var(--off);
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 9px;
+  background: linear-gradient(var(--g1, #8debb6) 35%, var(--g2, #2fc878) 36% 65%, var(--g3, #12854a) 66%);
+  transition: width 0.8s;
+}
+#goalText,
+#rankText {
+  margin: 8px 0 0;
+  text-align: center;
+}
+#streaks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  text-align: center;
+}
+#streaks p {
+  margin: 0;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 10px 6px;
+}
+#streaks b {
+  display: block;
+  font:
+    400 28px/1.15 'Mystery Quest',
+    Griffy,
+    fantasy;
+  color: var(--gem);
+}
+#rank {
+  color: var(--gem);
+  font-size: 38px;
+  margin: 6px 0 14px;
+}
+#rankBox h3 {
+  margin: 20px 0 8px;
+  text-align: center;
+}
+#skins button {
+  font:
+    400 15px Figtree,
+    'Segoe UI',
+    sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 22px;
+  padding: 6px 16px 6px 10px;
+}
+#skins i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 5px solid var(--s-body);
+  background: var(--s-scale);
+}
+#skins [aria-pressed='true'] {
+  border-color: var(--gem);
+  background: var(--bg);
+}
+#skins button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#ranks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#ranks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--off);
+  opacity: 0.7;
+}
+#ranks .won {
+  opacity: 1;
+}
+#ranks .won b::after {
+  content: ' ✓';
+  color: var(--gem);
+}
+#ranks span {
+  grid-column: 1/-1;
+  font-size: 15px;
+}
+.cal .hit {
+  box-shadow: inset 0 -4px 0 var(--silver);
+}
+@media (max-width: 680px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #serpent {
+    width: min(100%, 370px);
+  }
+  h1 {
+    font-size: min(29px, 6.1vw);
+  }
+  #houses {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,181 @@
+/* Colours. Slytherin is the default, and every other house replaces the same variables. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0e3d2c;
+  --ink: #e6eeea;
+  --panel: #082519;
+  --line: #5f7d70;
+  --silver: #c9d4cf;
+  --gem: #2fc878;
+  --off: #1c4a37;
+}
+body[data-mode='short'] {
+  --bg: #38463f;
+  --panel: #1a2621;
+  --line: #84968d;
+  --off: #566a60;
+}
+body[data-mode='long'] {
+  --bg: #0d2a38;
+  --panel: #071a24;
+  --line: #56788a;
+  --off: #1c4150;
+}
+[data-skin='silver'] {
+  --s-body: #b4c4bc;
+  --s-edge: #6d8279;
+  --s-shine: #eef5f1;
+  --s-ring: #4d6359;
+  --s-scale: #0f7a45;
+  --s-glint: #5fe3a0;
+}
+[data-skin='emerald'] {
+  --s-body: #2a9a62;
+  --s-edge: #12583a;
+  --s-shine: #8be8b6;
+  --s-ring: #0b3d27;
+  --s-scale: #dfe8e3;
+  --s-glint: #ffffff;
+}
+[data-skin='gold'] {
+  --s-body: #d9a93a;
+  --s-edge: #8d6314;
+  --s-shine: #ffe9a3;
+  --s-ring: #6b4a0c;
+  --s-scale: #0f7a45;
+  --s-glint: #5fe3a0;
+}
+[data-skin='black'] {
+  --s-body: #46564e;
+  --s-edge: #18211d;
+  --s-shine: #8a9c93;
+  --s-ring: #0a0f0d;
+  --s-scale: #e0b341;
+  --s-glint: #fff0b0;
+}
+body[data-house='gryffindor'] {
+  --bg: #7a1019;
+  --ink: #fff0d8;
+  --panel: #36070c;
+  --line: #b06a4c;
+  --silver: #f0c45c;
+  --gem: #ffbf3d;
+  --off: #5c1a1d;
+  --on: #3a070b;
+  --mh: #ffe08c;
+  --tk: #240509;
+  --g1: #ffe9a6;
+  --g2: #f3b133;
+  --g3: #b86d12;
+  --c1: #7d3414;
+  --c2: #b06a17;
+  --c3: #f3b133;
+  --c3t: #2a0508;
+  --m1: #fff0b8;
+  --m2: #d4a02f;
+  --m3: #7a4f0f;
+}
+body[data-house='gryffindor'][data-mode='short'] {
+  --bg: #6b3322;
+  --panel: #2f130c;
+  --line: #b37c58;
+  --off: #55281a;
+}
+body[data-house='gryffindor'][data-mode='long'] {
+  --bg: #3b1230;
+  --panel: #1e0719;
+  --line: #95608a;
+  --off: #471b3b;
+}
+body[data-house='ravenclaw'] {
+  --bg: #173a8a;
+  --ink: #edf2ff;
+  --panel: #0b1d4e;
+  --line: #6f86c4;
+  --silver: #e3b588;
+  --gem: #f0b27a;
+  --off: #24458f;
+  --on: #0b1d4e;
+  --mh: #f8d6b4;
+  --tk: #050a22;
+  --g1: #ffe0c0;
+  --g2: #d9985c;
+  --g3: #96592a;
+  --c1: #3d4f86;
+  --c2: #8a6448;
+  --c3: #e0a066;
+  --c3t: #0b1433;
+  --m1: #f9dfc3;
+  --m2: #b9804c;
+  --m3: #5e3a1c;
+}
+body[data-house='ravenclaw'][data-mode='short'] {
+  --bg: #3a4a70;
+  --panel: #1a2542;
+  --line: #8795b8;
+  --off: #3f4f76;
+}
+body[data-house='ravenclaw'][data-mode='long'] {
+  --bg: #0f1f4a;
+  --panel: #070f29;
+  --line: #556aa3;
+  --off: #1c2f63;
+}
+body[data-house='hufflepuff'] {
+  color-scheme: light;
+  --bg: #f4bc25;
+  --ink: #1f1608;
+  --panel: #fff4cf;
+  --line: #a87a1a;
+  --silver: #2a1d0a;
+  --gem: #8f5200;
+  --off: #f0d684;
+  --on: #ffe9a6;
+  --mh: #4a3410;
+  --tk: #1d1405;
+  --g1: #ffd95c;
+  --g2: #eea512;
+  --g3: #a86400;
+  --c1: #fbd768;
+  --c2: #efab1e;
+  --c2t: #1f1608;
+  --c3: #9a5a00;
+  --c3t: #fff;
+  --m1: #6b5a34;
+  --m2: #3a2c12;
+  --m3: #140e04;
+}
+body[data-house='hufflepuff'][data-mode='short'] {
+  --bg: #ecd28a;
+  --panel: #fff8e2;
+  --line: #a48a4a;
+  --off: #ecdcab;
+}
+body[data-house='hufflepuff'][data-mode='long'] {
+  --bg: #dd9d3c;
+  --panel: #fff0d0;
+  --line: #96631a;
+  --off: #f0d09a;
+}
+[data-house='gryffindor'] #trail {
+  display: none;
+}
+[data-house='ravenclaw'] #tr1 {
+  fill: #7f9be0;
+}
+[data-house='ravenclaw'] #tr2 {
+  fill: #f3c08d;
+}
+[data-house='ravenclaw'] #tr3 {
+  fill: #fff;
+}
+[data-house='hufflepuff'] #tr1 {
+  fill: #5d7f24;
+}
+[data-house='hufflepuff'] #tr2 {
+  fill: #e8791c;
+}
+[data-house='hufflepuff'] #tr3 {
+  fill: #fff3b0;
+}

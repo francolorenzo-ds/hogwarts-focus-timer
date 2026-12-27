@@ -1,0 +1,19 @@
+{
+  "name": "hogwarts-focus-timer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Pomodoro focus timer with four wizard house themes",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

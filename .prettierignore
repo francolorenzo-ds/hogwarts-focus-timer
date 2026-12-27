@@ -1,0 +1,5 @@
+# The clock artwork is hand-laid SVG, one shape group per line
+index.html
+package-lock.json
+playwright-report/
+test-results/
