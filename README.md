@@ -86,3 +86,7 @@ Ideas and fixes are welcome. Open an issue to talk about a larger change first. 
 ## Credits
 
 This is an unofficial fan project. It is not connected to or endorsed by the owners of Harry Potter. The artwork is original. The fonts are Mystery Quest and Figtree, from Google Fonts.
+
+## License
+
+[MIT](LICENSE)

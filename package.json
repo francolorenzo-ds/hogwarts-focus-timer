@@ -2,6 +2,7 @@
   "name": "hogwarts-focus-timer",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A Pomodoro focus timer with four wizard house themes",
   "scripts": {
     "lint": "eslint .",
